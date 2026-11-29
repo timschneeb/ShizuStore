@@ -48,11 +48,13 @@ How the store discovers your releases and displays your app is documented in the
 
 ## Resources
 
-- "Get it on ShizuStore" badge by [@rdevz-ph](https://github.com/rdevz-ph) for developers to include in their repos: [get-it-on-shizustore.png](https://raw.githubusercontent.com/rdevz-ph/awesome-shizuku-web/refs/heads/master/web/public/get-it-on-shizustore.png). Developers can link it to the web catalog URL, which automatically opens it in the ShizuStore app, if it is installed. 
+- "Get it on ShizuStore" badge by [@rdevz-ph](https://github.com/rdevz-ph) for developers to include in their repos: [get-it-on-shizustore.png](https://raw.githubusercontent.com/rdevz-ph/awesome-shizuku-web/refs/heads/master/web/public/get-it-on-shizustore.png). Link it to your app's catalog page, which automatically opens in the ShizuStore app, if it is installed.
 
-  - Example: `[<img alt="Get it on ShizuStore" src="https://raw.githubusercontent.com/timschneeb/ShizuStore/refs/heads/master/artwork/get-it-on-shizustore.png" height="220">](https://shizustore.com/apps/INSERT_APP_ID_HERE)`
+  Use the app's **slug**, the last part of its `shizustore.com/apps/...` URL. The slug is assigned from the awesome-shizuku entry name when the app is first imported, not from the Android package name. Open your published app on [shizustore.com/apps](https://shizustore.com/apps) and copy the URL instead of guessing it. If another live entry already uses your app name, your slug has a suffix such as `-2`.
 
-  [<img alt="Get it on ShizuStore" src="https://raw.githubusercontent.com/timschneeb/ShizuStore/refs/heads/master/artwork/get-it-on-shizustore.png" height="64">](https://shizustore.com)
+  - Template: `[<img alt="Get it on ShizuStore" src="https://raw.githubusercontent.com/timschneeb/ShizuStore/refs/heads/master/artwork/get-it-on-shizustore.png" height="220">](https://shizustore.com/apps/INSERT_APP_SLUG_HERE)`
+
+  [<img alt="Get it on ShizuStore" src="https://raw.githubusercontent.com/timschneeb/ShizuStore/refs/heads/master/artwork/get-it-on-shizustore.png" height="64">](https://shizustore.com/apps/shizustore)
 
 - Alternative web frontend by [@rdevz-ph](https://github.com/rdevz-ph): [awesome-shizuku-web](https://awesome-shizuku.vercel.app)
 
