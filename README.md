@@ -40,12 +40,6 @@ The [backend server](https://github.com/timschneeb/ShizuStoreServer) indexes the
 
 You can find APKs in the release section: https://github.com/timschneeb/ShizuStore/releases/latest
 
-## Publishing an app
-
-Add the app to [awesome-shizuku list](https://github.com/timschneeb/awesome-shizuku); the app store will automatically pick it up from there. To get listed, follow the [contribution guide](https://github.com/timschneeb/awesome-shizuku/blob/master/CONTRIBUTING.md) or open an issue in the [awesome-shizuku](https://github.com/timschneeb/awesome-shizuku) repo.
-
-How the store discovers your releases and displays your app is documented in the server's [listing and metadata documentation](https://github.com/timschneeb/ShizuStoreServer/blob/master/docs/listing-and-metadata.md).
-
 ## Resources
 
 - "Get it on ShizuStore" badge by [@rdevz-ph](https://github.com/rdevz-ph) for developers to include in their repos: [get-it-on-shizustore.png](https://raw.githubusercontent.com/rdevz-ph/awesome-shizuku-web/refs/heads/master/web/public/get-it-on-shizustore.png). Link it to your app's catalog page, which automatically opens in the ShizuStore app, if it is installed.
