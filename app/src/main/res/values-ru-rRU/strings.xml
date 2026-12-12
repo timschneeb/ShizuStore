@@ -250,7 +250,7 @@
     <string name="permission_install_desc">Required before ShizuStore can install anything. Android still confirms each install unless you use root or Shizuku.</string>
     <string name="permission_notifications">Notifications</string>
     <string name="permission_notifications_desc">Shows repository sync, download and install progress, and alerts you when updates are ready.</string>
-    <string name="search_hint">Search apps</string>
+    <string name="search_hint">Rin</string>
     <string name="search_no_results">No apps match that search</string>
     <string name="search_history">Recent searches</string>
     <string name="search_sort_name">Name</string>
