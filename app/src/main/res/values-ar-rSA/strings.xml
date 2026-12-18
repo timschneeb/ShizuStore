@@ -14,10 +14,10 @@
     <string name="action_cancel_all">الغاء الكل</string>
     <string name="action_clear">تفريغ</string>
     <string name="action_close">إغلاق</string>
-    <string name="action_collapse">Collapse</string>
+    <string name="action_collapse">طيّ</string>
     <string name="action_expand">توسيع</string>
-    <string name="action_next"></string>
-    <string name="action_previous"></string>
+    <string name="action_next">التالي</string>
+    <string name="action_previous">السابق</string>
     <string name="action_export">تصدير APK</string>
     <string name="action_save_apk">حفظ APK</string>
     <string name="action_favourite">إضافة إلى المفضلة</string>
@@ -31,7 +31,7 @@
     <string name="action_open">فتح</string>
     <string name="action_open_external">فتح بالخارج</string>
     <string name="action_open_in_browser">فتح في المتصفح</string>
-    <string name="action_open_play">View on Play</string>
+    <string name="action_open_play">عرض على Play</string>
     <string name="action_open_link">عرض موقع الويب</string>
     <string name="action_retry">أعد المحاولة</string>
     <string name="action_save">حفظ</string>
@@ -86,10 +86,10 @@
     <plurals name="details_permissions_count">
         <item quantity="zero">تم طلب %1$d من الأذونات</item>
         <item quantity="one">تم طلب %1$d من الأذونات</item>
-        <item quantity="two">%1$d permissions requested</item>
-        <item quantity="few">%1$d permissions requested</item>
-        <item quantity="many">%1$d permissions requested</item>
-        <item quantity="other">%1$d permissions requested</item>
+        <item quantity="two">تم طلب إذنين</item>
+        <item quantity="few">تم طلب %1$d أذونات</item>
+        <item quantity="many">تم طلب %1$d إذنًا</item>
+        <item quantity="other">تم طلب %1$d إذن</item>
     </plurals>
     <string name="details_permissions_custom">أذونات مخصصة</string>
     <string name="details_permissions_dangerous">الأذونات الخطرة</string>
@@ -127,9 +127,9 @@
     <string name="download_clear_all">محو الكل</string>
     <string name="download_clear_finished">انتهت عملية المسح</string>
     <string name="download_eta_calculating">جارٍ الحساب…</string>
-    <string name="download_eta_hrs"><xliff:g id="hours">%1$d</xliff:g>h <xliff:g id="minutes">%2$d</xliff:g>m <xliff:g id="seconds">%3$d</xliff:g>s left</string>
-    <string name="download_eta_min"><xliff:g id="minutes">%1$d</xliff:g>m <xliff:g id="seconds">%2$d</xliff:g>s left</string>
-    <string name="download_eta_sec"><xliff:g id="seconds">%1$d</xliff:g>s left</string>
+    <string name="download_eta_hrs">تبقّى <xliff:g id="hours">%1$d</xliff:g> س <xliff:g id="minutes">%2$d</xliff:g> د <xliff:g id="seconds">%3$d</xliff:g> ث</string>
+    <string name="download_eta_min">تبقّى <xliff:g id="minutes">%1$d</xliff:g> د <xliff:g id="seconds">%2$d</xliff:g> ث</string>
+    <string name="download_eta_sec">تبقّى <xliff:g id="seconds">%1$d</xliff:g> ث</string>
     <string name="download_export_done">تم تصدير APK</string>
     <string name="download_export_failed">تعذر تصدير ملف APK</string>
     <string name="download_saved">تم حفظ ملف APK في مجلد التنزيلات</string>
@@ -205,7 +205,7 @@
     <string name="notification_channel_update">التحقق من التحديث</string>
     <string name="notification_confirm_install">انقر لتثبيت <xliff:g id="app_name">%1$s</xliff:g></string>
     <string name="notification_confirm_install_text">أندرويد يحتاج إليك لتأكيد هذا التثبيت.</string>
-    <string name="notification_download_complete"><xliff:g id="app_name">%1$s</xliff:g></string>
+    <string name="notification_download_complete">تم تنزيل <xliff:g id="app_name">%1$s</xliff:g></string>
     <string name="notification_group_activity">نشاط</string>
     <string name="notification_group_alerts">يحتاج إلى انتباه</string>
     <string name="notification_download_failed">تعذر تحميل <xliff:g id="app_name">%1$s</xliff:g></string>
@@ -216,46 +216,46 @@
     <string name="notification_install_refused">تعذر التثبيت <xliff:g id="app_name">%1$s</xliff:g></string>
     <string name="notification_install_refused_text">لا يزال التثبيت جارياً. حاول مرة أخرى بعد اكتماله.</string>
     <plurals name="notification_failed_summary">
-        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> apps need attention</item>
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> app needs attention</item>
-        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> apps need attention</item>
-        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> apps need attention</item>
-        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> apps need attention</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> apps need attention</item>
+        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> تطبيق يحتاج إلى انتباه</item>
+        <item quantity="one">تطبيق واحد يحتاج إلى انتباه</item>
+        <item quantity="two">تطبيقان يحتاجان إلى انتباه</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> تطبيقات تحتاج إلى انتباه</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> تطبيقًا يحتاج إلى انتباه</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> تطبيق يحتاج إلى انتباه</item>
     </plurals>
     <plurals name="notification_installed_summary">
-        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> apps installed</item>
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> app installed</item>
-        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> apps installed</item>
-        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> apps installed</item>
-        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> apps installed</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> apps installed</item>
+        <item quantity="zero">تم تثبيت <xliff:g id="count">%1$d</xliff:g> تطبيق</item>
+        <item quantity="one">تم تثبيت تطبيق واحد</item>
+        <item quantity="two">تم تثبيت تطبيقين</item>
+        <item quantity="few">تم تثبيت <xliff:g id="count">%1$d</xliff:g> تطبيقات</item>
+        <item quantity="many">تم تثبيت <xliff:g id="count">%1$d</xliff:g> تطبيقًا</item>
+        <item quantity="other">تم تثبيت <xliff:g id="count">%1$d</xliff:g> تطبيق</item>
     </plurals>
     <plurals name="notification_download_summary">
-        <item quantity="zero">Downloading <xliff:g id="count">%1$d</xliff:g> apps</item>
-        <item quantity="one">Downloading <xliff:g id="count">%1$d</xliff:g> app</item>
-        <item quantity="two">Downloading <xliff:g id="count">%1$d</xliff:g> apps</item>
-        <item quantity="few">Downloading <xliff:g id="count">%1$d</xliff:g> apps</item>
-        <item quantity="many">Downloading <xliff:g id="count">%1$d</xliff:g> apps</item>
-        <item quantity="other">Downloading <xliff:g id="count">%1$d</xliff:g> apps</item>
+        <item quantity="zero">جارٍ تنزيل <xliff:g id="count">%1$d</xliff:g> تطبيق</item>
+        <item quantity="one">جارٍ تنزيل تطبيق واحد</item>
+        <item quantity="two">جارٍ تنزيل تطبيقين</item>
+        <item quantity="few">جارٍ تنزيل <xliff:g id="count">%1$d</xliff:g> تطبيقات</item>
+        <item quantity="many">جارٍ تنزيل <xliff:g id="count">%1$d</xliff:g> تطبيقًا</item>
+        <item quantity="other">جارٍ تنزيل <xliff:g id="count">%1$d</xliff:g> تطبيق</item>
     </plurals>
     <plurals name="notification_updates_available">
-        <item quantity="zero">%1$d updates available</item>
-        <item quantity="one">%1$d update available</item>
-        <item quantity="two">%1$d updates available</item>
-        <item quantity="few">%1$d updates available</item>
-        <item quantity="many">%1$d updates available</item>
-        <item quantity="other">%1$d updates available</item>
+        <item quantity="zero">%1$d تحديث متوفّر</item>
+        <item quantity="one">تحديث واحد متوفّر</item>
+        <item quantity="two">تحديثان متوفّران</item>
+        <item quantity="few">%1$d تحديثات متوفّرة</item>
+        <item quantity="many">%1$d تحديثًا متوفّرًا</item>
+        <item quantity="other">%1$d تحديث متوفّر</item>
     </plurals>
-    <string name="notification_updates_available_desc_2"><xliff:g id="first">%1$s</xliff:g> and <xliff:g id="second">%2$s</xliff:g></string>
-    <string name="notification_updates_available_desc_3"><xliff:g id="first">%1$s</xliff:g>, <xliff:g id="second">%2$s</xliff:g> and <xliff:g id="third">%3$s</xliff:g></string>
+    <string name="notification_updates_available_desc_2"><xliff:g id="first">%1$s</xliff:g> و <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="notification_updates_available_desc_3"><xliff:g id="first">%1$s</xliff:g> و <xliff:g id="second">%2$s</xliff:g> و <xliff:g id="third">%3$s</xliff:g></string>
     <plurals name="notification_updates_available_desc_more">
-        <item quantity="zero"><xliff:g id="first">%1$s</xliff:g>, <xliff:g id="second">%2$s</xliff:g>, <xliff:g id="third">%3$s</xliff:g> and <xliff:g id="count">%4$d</xliff:g> more</item>
-        <item quantity="one"><xliff:g id="first">%1$s</xliff:g>, <xliff:g id="second">%2$s</xliff:g>, <xliff:g id="third">%3$s</xliff:g> and <xliff:g id="count">%4$d</xliff:g> more</item>
-        <item quantity="two"><xliff:g id="first">%1$s</xliff:g>, <xliff:g id="second">%2$s</xliff:g>, <xliff:g id="third">%3$s</xliff:g> and <xliff:g id="count">%4$d</xliff:g> more</item>
-        <item quantity="few"><xliff:g id="first">%1$s</xliff:g>, <xliff:g id="second">%2$s</xliff:g>, <xliff:g id="third">%3$s</xliff:g> and <xliff:g id="count">%4$d</xliff:g> more</item>
-        <item quantity="many"><xliff:g id="first">%1$s</xliff:g>, <xliff:g id="second">%2$s</xliff:g>, <xliff:g id="third">%3$s</xliff:g> and <xliff:g id="count">%4$d</xliff:g> more</item>
-        <item quantity="other"><xliff:g id="first">%1$s</xliff:g>, <xliff:g id="second">%2$s</xliff:g>, <xliff:g id="third">%3$s</xliff:g> and <xliff:g id="count">%4$d</xliff:g> more</item>
+        <item quantity="zero"><xliff:g id="first">%1$s</xliff:g> و <xliff:g id="second">%2$s</xliff:g> و <xliff:g id="third">%3$s</xliff:g> و <xliff:g id="count">%4$d</xliff:g> أخرى</item>
+        <item quantity="one"><xliff:g id="first">%1$s</xliff:g> و <xliff:g id="second">%2$s</xliff:g> و <xliff:g id="third">%3$s</xliff:g> و <xliff:g id="count">%4$d</xliff:g> أخرى</item>
+        <item quantity="two"><xliff:g id="first">%1$s</xliff:g> و <xliff:g id="second">%2$s</xliff:g> و <xliff:g id="third">%3$s</xliff:g> و <xliff:g id="count">%4$d</xliff:g> أخرى</item>
+        <item quantity="few"><xliff:g id="first">%1$s</xliff:g> و <xliff:g id="second">%2$s</xliff:g> و <xliff:g id="third">%3$s</xliff:g> و <xliff:g id="count">%4$d</xliff:g> أخرى</item>
+        <item quantity="many"><xliff:g id="first">%1$s</xliff:g> و <xliff:g id="second">%2$s</xliff:g> و <xliff:g id="third">%3$s</xliff:g> و <xliff:g id="count">%4$d</xliff:g> أخرى</item>
+        <item quantity="other"><xliff:g id="first">%1$s</xliff:g> و <xliff:g id="second">%2$s</xliff:g> و <xliff:g id="third">%3$s</xliff:g> و <xliff:g id="count">%4$d</xliff:g> أخرى</item>
     </plurals>
     <string name="notification_updates_available_text">افتح ShizuStore للمراجعة والتثبيت.</string>
     <string name="permission_doze">تجاهل تحسين البطارية</string>
@@ -270,24 +270,24 @@
     <string name="search_sort_name">الاسم</string>
     <string name="search_sort_stars">الأكثر نجماً</string>
     <string name="search_sort_stars_full">الأكثر نجماً في GitHub/GitLab</string>
-    <string name="search_sort_popularity">Popularity</string>
+    <string name="search_sort_popularity">إجمالي التنزيلات على ShizuStore</string>
     <string name="search_sort_popularity_short">إجمالي التحميلات</string>
-    <string name="search_sort_trending">New installations in the last 14 days on ShizuStore (Trending)</string>
-    <string name="search_sort_trending_short">Trending</string>
-    <string name="search_sort_size">Largest first</string>
+    <string name="search_sort_trending">التثبيتات الجديدة خلال آخر 14 يومًا على ShizuStore (الرائج)</string>
+    <string name="search_sort_trending_short">الرائج</string>
+    <string name="search_sort_size">الأكبر أولًا</string>
     <string name="filter_all">الكل</string>
     <string name="filter_price">سعر</string>
     <string name="filter_free">مجاني</string>
     <string name="filter_iap">شراء داخل التطبيق</string>
     <string name="filter_iap_or_paid">عمليات الشراء أو الدفع داخل التطبيق</string>
-    <string name="filter_iap_short">IAP</string>
-    <string name="filter_iap_or_paid_short">IAP or Paid</string>
-    <string name="filter_title_category">Filter by category</string>
-    <string name="filter_title_price">Filter by price</string>
+    <string name="filter_iap_short">مشتريات</string>
+    <string name="filter_iap_or_paid_short">مشتريات أو مدفوع</string>
+    <string name="filter_title_category">تصفية حسب الفئة</string>
+    <string name="filter_title_price">تصفية حسب السعر</string>
     <string name="filter_title_sort">فرز حسب</string>
-    <string name="category_dhizuku">Dhizuku-compatible</string>
-    <string name="app_badge_paid">Paid</string>
-    <string name="app_badge_iap">IAP</string>
+    <string name="category_dhizuku">متوافق مع Dhizuku</string>
+    <string name="app_badge_paid">مدفوع</string>
+    <string name="app_badge_iap">مشتريات داخل التطبيق</string>
     <string name="app_badge_ads">إعلان</string>
     <string name="app_indicator_installed">مثبت</string>
     <string name="app_indicator_update">التحديث متاح</string>
@@ -296,76 +296,76 @@
     <string name="details_billing_paid_iap">هذا تطبيق مدفوع مع الشراء داخل التطبيق.</string>
     <string name="details_ads">هذا التطبيق يحتوي على إعلانات.</string>
     <string name="details_dhizuku">Dhizuku</string>
-    <string name="details_trackers_title">Detected trackers (%1$d)</string>
-    <string name="details_trackers_note">Matched by Exodus Privacy code signatures. Not a complete list.</string>
-    <string name="details_shizuku_title">How Shizuku is used</string>
-    <string name="details_shizuku_empty">No usage report is available for this app.</string>
-    <string name="details_shizuku_ai_note">This is an AI-assisted analysis of Shizuku-related usages in the app\'s public source code. It is best effort, so it may not catch every single usage.</string>
+    <string name="details_trackers_title">أدوات التتبّع المكتشَفة (%1$d)</string>
+    <string name="details_trackers_note">مطابَقة بتوقيعات كود Exodus Privacy. ليست قائمة كاملة.</string>
+    <string name="details_shizuku_title">كيفية استخدام Shizuku</string>
+    <string name="details_shizuku_empty">لا يتوفّر تقرير استخدام لهذا التطبيق.</string>
+    <string name="details_shizuku_ai_note">هذا تحليل بمساعدة الذكاء الاصطناعي لاستخدامات Shizuku في الكود المصدري العام للتطبيق. وهو بذل أفضل جهد، لذا قد لا يرصد كل استخدام.</string>
     <string name="details_shizuku_summary_title">ملخص</string>
-    <string name="settings_appearance_summary">Light or dark theme, and wallpaper colours</string>
+    <string name="settings_appearance_summary">المظهر الفاتح أو الداكن، وألوان الخلفية</string>
     <string name="settings_appearance_title">المظهر</string>
-    <string name="settings_black_night_subtitle">Use the pure black theme if night mode is enabled</string>
-    <string name="settings_black_night_title">Black night theme</string>
-    <string name="settings_catalog_summary">Listings and app analysis</string>
-    <string name="settings_catalog_title">Catalog</string>
-    <string name="settings_dynamic_color_subtitle">Draws the palette from your wallpaper. Android 12 and later.</string>
-    <string name="settings_dynamic_color_title">Dynamic colour</string>
-    <string name="settings_expressive_motion_subtitle">Elastic Material 3 animations. Turn off for standard motion.</string>
-    <string name="settings_expressive_motion_title">Expressive animations</string>
-    <string name="settings_group_updates_summary">Check schedule, network limits and automatic installs</string>
+    <string name="settings_black_night_subtitle">استخدم المظهر الأسود الخالص عند تفعيل الوضع الليلي</string>
+    <string name="settings_black_night_title">مظهر الليل الأسود</string>
+    <string name="settings_catalog_summary">القوائم وتحليل التطبيقات</string>
+    <string name="settings_catalog_title">الكتالوج</string>
+    <string name="settings_dynamic_color_subtitle">يستخرج الألوان من خلفية شاشتك. Android 12 وأحدث.</string>
+    <string name="settings_dynamic_color_title">الألوان الديناميكية</string>
+    <string name="settings_expressive_motion_subtitle">حركات Material 3 المرنة. أوقفها للحركات القياسية.</string>
+    <string name="settings_expressive_motion_title">الحركات التعبيرية</string>
+    <string name="settings_group_updates_summary">جدول الفحص وحدود الشبكة والتثبيتات التلقائية</string>
     <string name="settings_group_updates_title">التحديثات</string>
-    <string name="settings_install_reporting_subtitle">Sends an anonymous install count to the server when an app is installed. Feeds the popularity ranking.</string>
+    <string name="settings_install_reporting_subtitle">يرسل عدد تثبيتات مجهول إلى الخادم عند تثبيت تطبيق. يغذّي ترتيب الشعبية.</string>
     <string name="settings_install_reporting_title">تقرير التثبيت</string>
     <string name="settings_installer_custom_source_hint">اسم الحزمة</string>
     <string name="settings_installer_custom_source_invalid">إدخال اسم صالح للحزمة</string>
     <string name="settings_installer_custom_source_saved">تم حفظ اسم الحزمة</string>
     <string name="settings_installer_custom_source_section">مصدر المثبت</string>
-    <string name="settings_installer_custom_source_subtitle">Reports the package below as the installer. Applies to the Shizuku installer only.</string>
-    <string name="settings_installer_custom_source_title">Use custom installer source</string>
-    <string name="settings_installer_summary">Which installer applies downloaded packages</string>
+    <string name="settings_installer_custom_source_subtitle">يُبلّغ عن الحزمة أدناه كمثبّت. ينطبق على مثبّت Shizuku فقط.</string>
+    <string name="settings_installer_custom_source_title">استخدام مصدر مثبّت مخصّص</string>
+    <string name="settings_installer_summary">أي مثبّت يطبّق الحزم المنزَّلة</string>
     <string name="settings_installer_title">مثبت التطبيق</string>
-    <string name="settings_motion_title">Motion</string>
-    <string name="settings_network_summary">HTTP or SOCKS proxy and privacy</string>
-    <string name="settings_network_title">Network</string>
-    <string name="settings_permissions_summary">Install, notification and battery permissions</string>
+    <string name="settings_motion_title">الحركة</string>
+    <string name="settings_network_summary">وكيل HTTP أو SOCKS والخصوصية</string>
+    <string name="settings_network_title">الشبكة</string>
+    <string name="settings_permissions_summary">أذونات التثبيت والإشعارات والبطارية</string>
     <string name="settings_permissions_title">الأذونات</string>
     <string name="settings_proxy_clear">تنظيف</string>
-    <string name="settings_proxy_dialog_message">Takes effect on the next connection; no restart needed. Clearing this hands proxying back to the device\'s own network settings rather than turning it off.</string>
-    <string name="settings_proxy_invalid">Enter a proxy as protocol://host:port, optionally with user:password@ before the host. http, https, socks and socks5 are supported.</string>
-    <string name="settings_proxy_summary_none">Not set. Repository traffic follows this device\'s network settings.</string>
-    <string name="settings_proxy_title">Proxy</string>
-    <string name="settings_server_active">Active server</string>
-    <string name="settings_server_custom">Custom server</string>
-    <string name="settings_server_info">Server info</string>
-    <string name="settings_server_info_commit">awesome-shizuku commit %1$s</string>
-    <string name="settings_server_info_counts">%1$d apps, %2$d categories</string>
-    <string name="settings_server_invalid">Enter a valid http or https URL.</string>
-    <string name="settings_server_maintenance">Maintenance</string>
-    <string name="settings_server_not_configured">Not configured</string>
-    <string name="settings_server_production">Production</string>
-    <string name="settings_server_reset">Clear local database</string>
-    <string name="settings_server_reset_message">Clear the cached catalog and pull everything from the active server again? Favourites and installed apps are kept.</string>
-    <string name="settings_server_reset_summary">Deletes the cached catalog and downloads it again from the active server. Favourites and installed apps are kept.</string>
+    <string name="settings_proxy_dialog_message">يسري على الاتصال التالي؛ لا حاجة لإعادة التشغيل. مسح هذا يعيد التوكيل إلى إعدادات شبكة الجهاز نفسها بدلًا من إيقافه.</string>
+    <string name="settings_proxy_invalid">أدخل وكيلًا بصيغة protocol://host:port، واختياريًا user:password@ قبل المضيف. يتم دعم http و https و socks و socks5.</string>
+    <string name="settings_proxy_summary_none">غير محدَّد. يتبع مرور المستودع إعدادات شبكة هذا الجهاز.</string>
+    <string name="settings_proxy_title">الوكيل</string>
+    <string name="settings_server_active">الخادم النشط</string>
+    <string name="settings_server_custom">خادم مخصّص</string>
+    <string name="settings_server_info">معلومات الخادم</string>
+    <string name="settings_server_info_commit">awesome-shizuku إصدار %1$s</string>
+    <string name="settings_server_info_counts">%1$d تطبيق، %2$d فئة</string>
+    <string name="settings_server_invalid">أدخل رابط http أو https صالحًا.</string>
+    <string name="settings_server_maintenance">صيانة</string>
+    <string name="settings_server_not_configured">غير مُهيَّأ</string>
+    <string name="settings_server_production">الإنتاج</string>
+    <string name="settings_server_reset">مسح قاعدة البيانات المحلية</string>
+    <string name="settings_server_reset_message">مسح الكتالوج المخزَّن مؤقتًا وسحب كل شيء من الخادم النشط مرة أخرى؟ يتم الاحتفاظ بالمفضّلات والتطبيقات المثبَّتة.</string>
+    <string name="settings_server_reset_summary">يحذف الكتالوج المخزَّن مؤقتًا وينزّله مرة أخرى من الخادم النشط. يتم الاحتفاظ بالمفضّلات والتطبيقات المثبَّتة.</string>
     <string name="settings_server_status_checking">جاري التحقق...</string>
-    <string name="settings_server_status_reachable">Reachable</string>
-    <string name="settings_server_status_unknown">Not checked</string>
-    <string name="settings_server_status_unreachable">Unreachable</string>
-    <string name="settings_server_summary">Catalog server address</string>
-    <string name="settings_server_title">Server</string>
-    <string name="settings_show_closed_source_subtitle">Also syncs apps from the upstream closed-source list. These apps are proprietary and off by default.</string>
+    <string name="settings_server_status_reachable">يمكن الوصول إليه</string>
+    <string name="settings_server_status_unknown">لم يتم التحقّق</string>
+    <string name="settings_server_status_unreachable">لا يمكن الوصول إليه</string>
+    <string name="settings_server_summary">عنوان خادم الكتالوج</string>
+    <string name="settings_server_title">الخادم</string>
+    <string name="settings_show_closed_source_subtitle">يزامن أيضًا التطبيقات من قائمة المصادر المغلقة الأصلية. هذه التطبيقات احتكارية ومعطّلة افتراضيًا.</string>
     <string name="settings_show_closed_source_title">إظهار تطبيقات المصادر المغلقة</string>
-    <string name="settings_show_tracker_info_subtitle">Shows trackers detected in an app\'s APK (Exodus Privacy code signatures) on its details page.</string>
-    <string name="settings_show_tracker_info_title">Show tracker info</string>
-    <string name="settings_show_statistics_subtitle">Shows the install and star statistics charts on an app\'s details page.</string>
+    <string name="settings_show_tracker_info_subtitle">يعرض أدوات التتبّع المكتشَفة في ملف APK للتطبيق (توقيعات كود Exodus Privacy) في صفحة تفاصيله.</string>
+    <string name="settings_show_tracker_info_title">إظهار معلومات أدوات التتبّع</string>
+    <string name="settings_show_statistics_subtitle">يعرض مخططات إحصاءات التثبيت والنجوم في صفحة تفاصيل التطبيق.</string>
     <string name="settings_show_statistics_title">إظهار الإحصائيات</string>
-    <string name="settings_theme_dark">Dark</string>
-    <string name="settings_theme_light">Light</string>
-    <string name="settings_theme_system">System default</string>
-    <string name="settings_theme_title">Theme</string>
-    <string name="settings_unattended_paused_checks_off">Paused. Background checks are set to Never above, so nothing runs to install. Choose an interval to start them.</string>
-    <string name="settings_unattended_paused_confirmation">Paused. Your installer asks you to confirm each install, so you\'ll just be notified when updates are available. Root or Shizuku, if your device supports one, removes that step.</string>
-    <string name="settings_unattended_paused_root">Paused. No root access - grant ShizuStore superuser rights, or choose another installer under App installer.</string>
-    <string name="settings_unattended_paused_shizuku">Paused. This device cannot install through Shizuku right now. Check that Shizuku is installed, running and has allowed ShizuStore; if it already is, choose another installer under App installer.</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_system">افتراضي النظام</string>
+    <string name="settings_theme_title">المظهر</string>
+    <string name="settings_unattended_paused_checks_off">متوقّف مؤقتًا. فحوصات الخلفية مضبوطة على \"أبدًا\" أعلاه، لذا لا شيء يعمل للتثبيت. اختر فاصلًا زمنيًا لبدءها.</string>
+    <string name="settings_unattended_paused_confirmation">متوقّف مؤقتًا. مثبّتك يطلب منك تأكيد كل تثبيت، لذا سيتم إشعارك فقط عند توفّر التحديثات. الجذر أو Shizuku، إن كان جهازك يدعم أحدهما، يزيل تلك الخطوة.</string>
+    <string name="settings_unattended_paused_root">متوقّف مؤقتًا. لا يوجد وصول للجذر - امنح ShizuStore صلاحيات المستخدم الخارق، أو اختر مثبّتًا آخر من مثبّت التطبيقات.</string>
+    <string name="settings_unattended_paused_shizuku">متوقّف مؤقتًا. لا يمكن لهذا الجهاز التثبيت عبر Shizuku الآن. تحقّق من أن Shizuku مثبَّت ويعمل وقد سمح لـ ShizuStore؛ وإن كان كذلك بالفعل، اختر مثبّتًا آخر من مثبّت التطبيقات.</string>
     <string name="settings_unattended_section_title">التثبيت التلقائي</string>
     <string name="settings_unattended_subtitle">تحميل وتثبيت إصدارات جديدة في الخلفية، دون تأكيد كل مرة.</string>
     <string name="settings_unattended_title">تثبيت التحديثات تلقائياً</string>
@@ -374,16 +374,16 @@
     <string name="settings_update_interval_six_hours">كُل 6 ساعات</string>
     <string name="settings_update_interval_twelve_hours">كل 12 ساعة</string>
     <string name="settings_update_interval_weekly">كل أسبوع</string>
-    <string name="settings_updates_subtitle">How often enabled repositories are checked for new versions.</string>
-    <string name="settings_updates_title">Update checks</string>
-    <string name="settings_wifi_only_subtitle">Background checks and automatic downloads wait for an unmetered network.</string>
+    <string name="settings_updates_subtitle">عدد مرّات فحص المستودعات المفعّلة بحثًا عن إصدارات جديدة.</string>
+    <string name="settings_updates_title">فحوصات التحديث</string>
+    <string name="settings_wifi_only_subtitle">تنتظر فحوصات الخلفية والتنزيلات التلقائية شبكة غير محدودة.</string>
     <string name="settings_wifi_only_title">تحقق على Wi-Fi فقط</string>
     <string name="time_just_now">الآن فقط</string>
     <plurals name="time_minutes_ago">
-        <item quantity="zero">%1$d minutes ago</item>
+        <item quantity="zero">قبل %1$d دقيقة</item>
         <item quantity="one">%1$d دقيقة مضت</item>
         <item quantity="two">%1$d دقائق مضت</item>
-        <item quantity="few">%1$d minutes ago</item>
+        <item quantity="few">قبل %1$d دقائق</item>
         <item quantity="many">%1$d دقائق مضت</item>
         <item quantity="other">%1$d دقائق مضت</item>
     </plurals>
@@ -396,12 +396,12 @@
         <item quantity="other">%1$d ساعات مضت</item>
     </plurals>
     <plurals name="time_days_ago">
-        <item quantity="zero">%1$d days ago</item>
-        <item quantity="one">%1$d day ago</item>
-        <item quantity="two">%1$d days ago</item>
-        <item quantity="few">%1$d days ago</item>
-        <item quantity="many">%1$d days ago</item>
-        <item quantity="other">%1$d days ago</item>
+        <item quantity="zero">قبل %1$d يوم</item>
+        <item quantity="one">قبل يوم واحد</item>
+        <item quantity="two">قبل يومين</item>
+        <item quantity="few">قبل %1$d أيام</item>
+        <item quantity="many">قبل %1$d يومًا</item>
+        <item quantity="other">قبل %1$d يوم</item>
     </plurals>
     <plurals name="time_weeks_ago">
         <item quantity="zero">%1$d أسبوع مضى</item>
@@ -409,25 +409,25 @@
         <item quantity="two">%1$d أسابيع مضت</item>
         <item quantity="few">%1$d أسابيع مضت</item>
         <item quantity="many">%1$d أسابيع مضت</item>
-        <item quantity="other">%1$d weeks ago</item>
+        <item quantity="other">قبل %1$d أسبوع</item>
     </plurals>
     <plurals name="time_months_ago">
-        <item quantity="zero">%1$d months ago</item>
-        <item quantity="one">%1$d month ago</item>
-        <item quantity="two">%1$d months ago</item>
-        <item quantity="few">%1$d months ago</item>
-        <item quantity="many">%1$d months ago</item>
-        <item quantity="other">%1$d months ago</item>
+        <item quantity="zero">قبل %1$d شهر</item>
+        <item quantity="one">قبل شهر واحد</item>
+        <item quantity="two">قبل شهرين</item>
+        <item quantity="few">قبل %1$d أشهر</item>
+        <item quantity="many">قبل %1$d شهرًا</item>
+        <item quantity="other">قبل %1$d شهر</item>
     </plurals>
     <plurals name="time_years_ago">
-        <item quantity="zero">%1$d years ago</item>
-        <item quantity="one">%1$d year ago</item>
-        <item quantity="two">%1$d years ago</item>
-        <item quantity="few">%1$d years ago</item>
-        <item quantity="many">%1$d years ago</item>
-        <item quantity="other">%1$d years ago</item>
+        <item quantity="zero">قبل %1$d سنة</item>
+        <item quantity="one">قبل سنة واحدة</item>
+        <item quantity="two">قبل سنتين</item>
+        <item quantity="few">قبل %1$d سنوات</item>
+        <item quantity="many">قبل %1$d سنة</item>
+        <item quantity="other">قبل %1$d سنة</item>
     </plurals>
-    <string name="title_about">About</string>
+    <string name="title_about">حول</string>
     <string name="title_apps">التطبيقات</string>
     <string name="title_categories">الفئات</string>
     <string name="title_search">البحث</string>
