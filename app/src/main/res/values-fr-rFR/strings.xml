@@ -153,7 +153,7 @@
     <string name="error_install_interrupted">The install did not finish and the app is not installed. Try again.</string>
     <string name="error_install_invalid">The package is invalid or damaged. Download it again.</string>
     <string name="error_install_root_unavailable">No root access. Grant ShizuStore superuser rights, or choose another installer in Settings.</string>
-    <string name="error_install_session_failure">.</string>
+    <string name="error_install_session_failure">The install session failed. Try again.</string>
     <string name="error_install_shizuku_unavailable">Shizuku is not running or has not given ShizuStore access. Open Shizuku, start it, then allow ShizuStore.</string>
     <string name="error_install_signer_mismatch">This version is signed with a different key than the copy you have installed, so it cannot replace it.</string>
     <string name="error_install_storage_full">Not enough space to install. Free some up and try again.</string>
