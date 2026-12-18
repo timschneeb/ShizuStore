@@ -280,6 +280,13 @@ private fun DetailsTopBar(
                 )
             }
 
+            IconButton(onClick = viewModel::retry) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_refresh),
+                    contentDescription = stringResource(R.string.action_refresh)
+                )
+            }
+
             val obtainiumTarget = obtainiumUrl
             if (obtainiumTarget != null && obtainiumInstalled) {
                 IconButton(

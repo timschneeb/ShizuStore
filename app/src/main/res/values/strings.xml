@@ -37,6 +37,7 @@
     <string name="action_open_in_browser">Open in browser</string>
     <string name="action_open_play">View on Play</string>
     <string name="action_open_link">View website</string>
+    <string name="action_refresh">Refresh</string>
     <string name="action_retry">Retry</string>
     <string name="action_save">Save</string>
     <string name="action_export_obtainium">Export as Obtainium JSON</string>

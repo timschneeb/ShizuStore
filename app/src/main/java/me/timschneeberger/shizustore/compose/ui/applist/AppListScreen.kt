@@ -245,6 +245,14 @@ fun AppListScreen(
                         }
                     },
                     actions = {
+                        if (!(searchHome && atSearchHome)) {
+                            IconButton(onClick = viewModel::retrySync) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_refresh),
+                                    contentDescription = stringResource(R.string.action_refresh)
+                                )
+                            }
+                        }
                         if (!searchHome && !searchExpanded) {
                             IconButton(onClick = { searchExpanded = true }) {
                                 Icon(

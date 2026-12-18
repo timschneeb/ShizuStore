@@ -5,6 +5,8 @@
 
 package me.timschneeberger.shizustore.util
 
+import android.Manifest
+import android.app.NotificationManager
 import android.os.Build
 import androidx.core.content.IntentCompat
 import me.timschneeberger.shizustore.MainActivity
@@ -80,4 +82,61 @@ class NotificationUtilTest {
 
         assertEquals(Screen.AppDetails("com.shared"), screen)
     }
+
+    @Test
+    fun activeDownloadNotificationOpensDownloads() {
+        val context = RuntimeEnvironment.getApplication()
+        val notification = NotificationUtil.downloadNotification(context, activeDownload())
+        val intent = shadowOf(notification.contentIntent).savedIntent
+        val screen = IntentCompat.getParcelableExtra(
+            intent,
+            MainActivity.EXTRA_SCREEN,
+            Screen::class.java
+        )
+
+        assertEquals(Screen.Downloads, screen)
+    }
+
+    @Test
+    fun groupedDownloadSummaryOpensDownloads() {
+        val context = RuntimeEnvironment.getApplication()
+        shadowOf(context).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        NotificationUtil.createChannels(context)
+        val download = activeDownload()
+        NotificationUtil.notifyApp(
+            context,
+            download.packageName,
+            NotificationUtil.downloadNotification(context, download, grouped = true)
+        )
+
+        val manager = context.getSystemService(NotificationManager::class.java)
+        val childId = NotificationUtil.notificationId(download.packageName)
+        val summary = manager.activeNotifications
+            .firstOrNull { it.id != childId }
+            ?.notification
+            ?: error("Missing download group summary")
+        val intent = shadowOf(summary.contentIntent).savedIntent
+        val screen = IntentCompat.getParcelableExtra(
+            intent,
+            MainActivity.EXTRA_SCREEN,
+            Screen::class.java
+        )
+
+        assertEquals(Screen.Downloads, screen)
+    }
+
+    private fun activeDownload() = Download(
+        packageName = "com.shared",
+        repoId = -1,
+        versionCode = 8,
+        displayName = "Fork B",
+        iconUrl = null,
+        size = 1024,
+        status = DownloadStatus.DOWNLOADING,
+        apkUrl = "https://example/fork-b.apk",
+        apkName = "fork-b.apk",
+        hash = "hash",
+        signer = "bbbbbbbb",
+        appSlug = "fork-b"
+    )
 }

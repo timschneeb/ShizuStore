@@ -64,6 +64,7 @@ import me.timschneeberger.shizustore.compose.ui.apps.AppsScreen
 import me.timschneeberger.shizustore.compose.ui.updates.UpdatesScreen
 import me.timschneeberger.shizustore.data.model.AppListArgs
 import me.timschneeberger.shizustore.viewmodel.AppListViewModel
+import me.timschneeberger.shizustore.viewmodel.AppsViewModel
 import me.timschneeberger.shizustore.viewmodel.UpdatesViewModel
 
 internal enum class MainTab(
@@ -80,6 +81,7 @@ fun MainScreen(
     initialTab: Int = 0,
     updatesViewModel: UpdatesViewModel = hiltViewModel(),
     searchViewModel: AppListViewModel = hiltViewModel(),
+    appsViewModel: AppsViewModel = hiltViewModel(),
     onNavigateTo: (Destination) -> Unit = {}
 ) {
     val updateCount by updatesViewModel.updateCount.collectAsStateWithLifecycle()
@@ -120,6 +122,13 @@ fun MainScreen(
     }
     val openDownloads: () -> Unit = { onNavigateTo(Destination.Downloads) }
     val openMore: () -> Unit = { showMoreSheet = true }
+    val refreshCurrentTab: () -> Unit = {
+        when (currentTab) {
+            MainTab.APPS -> appsViewModel.retrySync()
+            MainTab.SEARCH -> searchViewModel.retrySync()
+            MainTab.UPDATES -> updatesViewModel.retrySync()
+        }
+    }
 
     val searchFieldState = rememberTextFieldState("")
     val searchFocusRequester = remember { FocusRequester() }
@@ -189,6 +198,12 @@ fun MainScreen(
                         exit = fadeOut(tabFadeSpec)
                     ) {
                         Row {
+                            IconButton(onClick = refreshCurrentTab) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_refresh),
+                                    contentDescription = stringResource(R.string.action_refresh)
+                                )
+                            }
                             IconButton(onClick = openSearch) {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_search),
@@ -207,6 +222,18 @@ fun MainScreen(
                                     contentDescription = stringResource(R.string.action_more)
                                 )
                             }
+                        }
+                    }
+                    AnimatedVisibility(
+                        visible = currentTab == MainTab.SEARCH && !atSearchHome,
+                        enter = fadeIn(tabFadeSpec),
+                        exit = fadeOut(tabFadeSpec)
+                    ) {
+                        IconButton(onClick = searchViewModel::retrySync) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_refresh),
+                                contentDescription = stringResource(R.string.action_refresh)
+                            )
                         }
                     }
                 }
@@ -266,7 +293,10 @@ fun MainScreen(
                 modifier = Modifier.fillMaxSize()
             ) { tab ->
                 when (tab) {
-                    MainTab.APPS -> AppsScreen(onNavigateTo = onNavigateTo)
+                    MainTab.APPS -> AppsScreen(
+                        viewModel = appsViewModel,
+                        onNavigateTo = onNavigateTo
+                    )
                     MainTab.SEARCH -> AppListScreen(
                         args = AppListArgs(),
                         searchHome = true,

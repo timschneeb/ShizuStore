@@ -70,8 +70,10 @@ off-screen page can swallow focus. The
   search field only force-opens the soft IME when no hardware keyboard is present.
   The screenshot viewer has focusable close/previous/next controls and starts on
   close; it also supports pinch zoom (up to 5x, one-finger pan) and pauses
-   paging while zoomed. Pull-to-refresh still has no keyboard path
-   (retry buttons cover error states).
+   paging while zoomed. The Apps, Updates, Search results, standalone app lists
+   and app details top bars have refresh buttons that trigger the same sync as
+   the pull gesture, so keyboards and remotes can refresh too; Search home has
+   no list to refresh.
 - Motion: custom animation never hardcodes springs or tweens. `compose/theme/Motion.kt`
   exposes `motionSpatialSpec` / `motionFastSpatialSpec` / `motionEffectsSpec`, which
   read `MaterialTheme.motionScheme`, so bespoke motion stays in step with the
@@ -80,8 +82,9 @@ off-screen page can swallow focus. The
   selected tabs on the spatial spec (the middle tab never renders, and the
   Appearance toggle makes the slide expressive). All three tabs share one top
   bar that stays fixed above the animated content; on Search its title slot
-  swaps to the search field and the action icons fade out, so the scaffold
-  padding never changes between tabs and the slide stays purely horizontal,
+  swaps to the search field and the non-search action icons fade out (a
+  refresh action stays on results), so the scaffold padding never changes
+  between tabs and the slide stays purely horizontal,
   `AnimatedAppIcon` springs its corner radius into a circle while installing, the
   updates, installed, downloads, favourites and ignored lists use
   `Modifier.animateItem` with scheme specs, the sources chevron and expanded rows
@@ -158,6 +161,10 @@ knowing before touching a subsystem:
   notice names the minSdk or ABI mismatch, including single-source apps. An
   installed app keeps Open and Uninstall; install/save selection and direct
   source installs skip sources that cannot run here.
+- Download notifications: active download and grouped download-summary
+  notifications open `Screen.Downloads`; completed, failed, installing,
+  installed and install-failed notifications still open the app's listing, and
+  update/refused alerts still open their tab.
 - Ignored updates: `ignored_update` writes a derived `AppEntity.updateIgnored`
   next to the truthful `updateAvailable`; updates lists, the updatable count and
   badges exclude ignored rows while the details Update button stays. A null

@@ -60,6 +60,8 @@ object NotificationUtil {
     private const val SUMMARY_ID_FAILED = 900_002
     private const val SUMMARY_ID_DOWNLOADS = 900_003
 
+    private const val REQUEST_CODE_DOWNLOADS = 3
+
     private const val SUMMARY_SEPARATOR = ", "
 
     private const val NAMED_UPDATES = 3
@@ -152,7 +154,7 @@ object NotificationUtil {
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setContentIntent(openAppIntent(context))
+            .setContentIntent(downloadsIntent(context))
             .apply {
                 // A lone download stays ungrouped so its progress bar stays visible.
                 if (grouped) {
@@ -323,7 +325,7 @@ object NotificationUtil {
                 titleRes = R.plurals.notification_download_summary,
                 timeoutMs = null,
                 ongoing = true,
-                initialTab = MainActivity.TAB_APPS
+                contentIntent = downloadsIntent(context)
             )
         }.onFailure { Log.w(TAG, "Could not refresh the notification summaries", it) }
     }
@@ -354,7 +356,7 @@ object NotificationUtil {
         @PluralsRes titleRes: Int,
         timeoutMs: Long?,
         ongoing: Boolean = false,
-        initialTab: Int = MainActivity.TAB_UPDATES
+        contentIntent: PendingIntent? = null
     ) {
         if (children.isEmpty()) {
             cancel(context, summaryId)
@@ -378,7 +380,7 @@ object NotificationUtil {
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
             .setAutoCancel(true)
             .setOngoing(ongoing)
-            .setContentIntent(openAppIntent(context, initialTab))
+            .setContentIntent(contentIntent ?: openAppIntent(context, MainActivity.TAB_UPDATES))
             .apply { timeoutMs?.let { setTimeoutAfter(it) } }
             .build()
 
@@ -512,16 +514,19 @@ object NotificationUtil {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
+    private fun downloadsIntent(context: Context): PendingIntent =
+        screenIntent(context, Screen.Downloads, REQUEST_CODE_DOWNLOADS)
+
     private fun appDetailsIntent(context: Context, appKey: String): PendingIntent =
+        screenIntent(context, Screen.AppDetails(appKey), notificationId(appKey))
+
+    private fun screenIntent(context: Context, screen: Screen, requestCode: Int): PendingIntent =
         PendingIntent.getActivity(
             context,
-            notificationId(appKey),
+            requestCode,
             Intent(context, MainActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                .putExtra(
-                    MainActivity.EXTRA_SCREEN,
-                    Screen.AppDetails(appKey) as Parcelable
-                ),
+                .putExtra(MainActivity.EXTRA_SCREEN, screen as Parcelable),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
