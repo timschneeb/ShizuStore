@@ -152,6 +152,12 @@ knowing before touching a subsystem:
   measured before a fling reaches them, because height that only lands once the
   item first composes grows the list mid-fling and stops the scroll just short
   of the sections.
+- Compatibility: the detail screen resolves compatibility per source from each
+  candidate's ABI and minSdk. When no source runs on the device, Install and
+  save/install actions are disabled (primary label "Incompatible") and the
+  notice names the minSdk or ABI mismatch, including single-source apps. An
+  installed app keeps Open and Uninstall; install/save selection and direct
+  source installs skip sources that cannot run here.
 - Ignored updates: `ignored_update` writes a derived `AppEntity.updateIgnored`
   next to the truthful `updateAvailable`; updates lists, the updatable count and
   badges exclude ignored rows while the details Update button stays. A null

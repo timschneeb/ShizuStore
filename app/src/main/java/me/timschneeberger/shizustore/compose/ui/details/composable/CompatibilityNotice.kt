@@ -21,12 +21,66 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import me.timschneeberger.shizustore.R
+import me.timschneeberger.shizustore.data.model.AppSource
 import me.timschneeberger.shizustore.data.model.DeviceProfile
 import me.timschneeberger.shizustore.util.AndroidVersion
 
+internal sealed interface CompatibilityIssue {
+    data class MinSdk(val minSdk: Int) : CompatibilityIssue
+
+    data class Abi(
+        val appAbis: List<String>,
+        val deviceAbis: List<String>
+    ) : CompatibilityIssue
+}
+
+internal fun compatibilityIssue(
+    minSdk: Int,
+    sources: List<AppSource>,
+    deviceSdk: Int = DeviceProfile.sdkInt,
+    deviceAbis: List<String> = DeviceProfile.abis
+): CompatibilityIssue? {
+    if (sources.isEmpty()) {
+        return minSdk.takeIf { DeviceProfile.isIncompatible(it, deviceSdk) }
+            ?.let(CompatibilityIssue::MinSdk)
+    }
+    if (sources.any { source ->
+            DeviceProfile.supports(source.nativeCode, deviceAbis) &&
+                !DeviceProfile.isIncompatible(source.app.minSdk, deviceSdk)
+        }
+    ) {
+        return null
+    }
+    val abiCompatible = sources.filter { DeviceProfile.supports(it.nativeCode, deviceAbis) }
+    if (abiCompatible.isEmpty()) {
+        return CompatibilityIssue.Abi(
+            appAbis = sources.flatMap { it.nativeCode }.distinct(),
+            deviceAbis = deviceAbis.distinct()
+        )
+    }
+    return CompatibilityIssue.MinSdk(abiCompatible.minOf { it.app.minSdk })
+}
+
 @Composable
-fun CompatibilityNotice(minSdk: Int, modifier: Modifier = Modifier) {
-    if (!DeviceProfile.isIncompatible(minSdk)) return
+fun CompatibilityNotice(
+    minSdk: Int,
+    sources: List<AppSource> = emptyList(),
+    modifier: Modifier = Modifier
+) {
+    val issue = compatibilityIssue(minSdk, sources) ?: return
+    val message = when (issue) {
+        is CompatibilityIssue.MinSdk -> stringResource(
+            R.string.details_incompatible_notice,
+            apiLevelLabel(issue.minSdk),
+            apiLevelLabel(DeviceProfile.sdkInt)
+        )
+
+        is CompatibilityIssue.Abi -> stringResource(
+            R.string.details_abi_incompatible_notice,
+            issue.appAbis.joinToString(", "),
+            issue.deviceAbis.joinToString(", ")
+        )
+    }
 
     Surface(
         color = MaterialTheme.colorScheme.errorContainer,
@@ -54,11 +108,7 @@ fun CompatibilityNotice(minSdk: Int, modifier: Modifier = Modifier) {
                 tint = MaterialTheme.colorScheme.onErrorContainer
             )
             Text(
-                text = stringResource(
-                    R.string.details_incompatible_notice,
-                    apiLevelLabel(minSdk),
-                    apiLevelLabel(DeviceProfile.sdkInt)
-                ),
+                text = message,
                 color = MaterialTheme.colorScheme.onErrorContainer,
                 style = MaterialTheme.typography.bodyMedium
             )

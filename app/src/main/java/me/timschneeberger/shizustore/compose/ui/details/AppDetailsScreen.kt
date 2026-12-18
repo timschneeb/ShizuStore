@@ -82,8 +82,8 @@ import me.timschneeberger.shizustore.data.download.ApkSaver
 import me.timschneeberger.shizustore.data.helper.SourceLauncher
 import me.timschneeberger.shizustore.data.installer.AppInstaller
 import me.timschneeberger.shizustore.data.model.AppDetails
+import me.timschneeberger.shizustore.data.model.AppSource
 import me.timschneeberger.shizustore.data.model.DownloadStatus
-import me.timschneeberger.shizustore.data.model.ResolvedApp
 import me.timschneeberger.shizustore.data.room.entity.Download
 import me.timschneeberger.shizustore.extensions.appInfo
 import me.timschneeberger.shizustore.extensions.isOAndAbove
@@ -298,7 +298,7 @@ private fun DetailsTopBar(
                 ignoresEveryVersion = ignoredUpdate?.versionCode == null,
                 updateVersionName = resolved?.takeIf { it.hasUpdate }?.versionName,
                 canIgnoreUpdates = resolved?.isInstalled == true,
-                canSaveApk = loadedState?.sources?.any { it.app.candidateId != null } == true,
+                canSaveApk = loadedState?.installableSource?.app?.candidateId != null,
                 onIgnoreAllUpdates = viewModel::ignoreAllUpdates,
                 onIgnoreThisVersion = viewModel::ignoreThisVersion,
                 onStopIgnoring = viewModel::stopIgnoringUpdates,
@@ -336,7 +336,7 @@ private fun DetailsContent(
         item(key = "install") {
             InstallSection(
                 details = state.details,
-                resolved = state.resolved,
+                source = state.preferredSource,
                 canOpen = canOpen,
                 downloadFlow = viewModel.download,
                 onAction = { action ->
@@ -365,7 +365,10 @@ private fun DetailsContent(
         }
 
         item(key = "compatibility") {
-            CompatibilityNotice(minSdk = state.details.minSdk)
+            CompatibilityNotice(
+                minSdk = state.details.minSdk,
+                sources = state.sources
+            )
         }
 
         item(key = "tags") {
@@ -470,7 +473,7 @@ private fun DetailsContent(
         item(key = "sources") {
             SourceList(
                 sources = state.sources,
-                onSelect = { viewModel.installFrom(it.app) }
+                onSelect = { viewModel.installFrom(it) }
             )
         }
 
@@ -526,7 +529,7 @@ private fun rememberCanOpen(packageName: String, installed: Boolean): Boolean {
 @Composable
 private fun InstallSection(
     details: AppDetails,
-    resolved: ResolvedApp?,
+    source: AppSource?,
     canOpen: Boolean,
     downloadFlow: StateFlow<Download?>,
     onAction: (InstallAction) -> Unit
@@ -534,12 +537,13 @@ private fun InstallSection(
     val context = LocalContext.current
     val download by downloadFlow.collectAsStateWithLifecycle()
 
-    val actions = resolved?.let { app ->
+    val actions = source?.let { selected ->
         installButtonState(
             context = context,
-            app = app,
+            app = selected.app,
             download = download,
-            canOpen = canOpen
+            canOpen = canOpen,
+            runsOnThisDevice = selected.runsOnThisDevice
         )
     } ?: linkButtonState(
         context = context,

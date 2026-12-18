@@ -55,6 +55,7 @@ import me.timschneeberger.shizustore.data.model.InstallDispatch
 import me.timschneeberger.shizustore.data.model.ResolvedApp
 import me.timschneeberger.shizustore.data.model.matchInstalled
 import me.timschneeberger.shizustore.data.model.preferredForThisDevice
+import me.timschneeberger.shizustore.data.model.preferredInstallableForThisDevice
 import me.timschneeberger.shizustore.data.repository.AppRepository
 import me.timschneeberger.shizustore.data.repository.CatalogUiMapper
 import me.timschneeberger.shizustore.data.repository.DetailedAppRepository
@@ -85,8 +86,14 @@ sealed interface AppDetailsUiState {
          */
         val installedPackage: String? = null
     ) : AppDetailsUiState {
+        /** Preferred source for display, preserving the installed package when known. */
+        val preferredSource: AppSource? = sources.preferredForThisDevice()
+
         /** Resolved once: the getter ran on every read and the source list is fixed. */
-        val resolved: ResolvedApp? = sources.preferredForThisDevice()?.app
+        val resolved: ResolvedApp? = preferredSource?.app
+
+        /** Source install/save actions may target; null when nothing runs on this device. */
+        val installableSource: AppSource? = sources.preferredInstallableForThisDevice()
 
         /** The package to act on for installed-app actions, falling back to the catalog key. */
         val actionablePackage: String get() = installedPackage ?: details.packageName
@@ -445,10 +452,7 @@ class AppDetailsViewModel @Inject constructor(
 
     fun install() {
         val loaded = uiState.value as? AppDetailsUiState.Loaded ?: return
-        val source = loaded.sources.firstOrNull { it.installedPackageMatch }
-            ?: loaded.sources.firstOrNull { it.signerMatch }
-            ?: loaded.sources.firstOrNull { it.app.candidateId != null }
-            ?: return
+        val source = loaded.installableSource ?: return
         val app = source.app
 
         viewModelScope.launch {
@@ -474,10 +478,12 @@ class AppDetailsViewModel @Inject constructor(
         viewModelScope.launch { downloadHelper.cancel(packageName) }
     }
 
-    fun installFrom(source: ResolvedApp) {
+    fun installFrom(source: AppSource) {
+        if (!source.runsOnThisDevice) return
         viewModelScope.launch {
-            val entity = appRepository.get(source.slug) ?: return@launch
-            val candidate = source.candidateId?.let { appRepository.candidate(it) } ?: return@launch
+            val entity = appRepository.get(source.app.slug) ?: return@launch
+            val candidate = source.app.candidateId?.let { appRepository.candidate(it) }
+                ?: return@launch
             downloadHelper.enqueueAndInstall(entity, candidate)
         }
     }
@@ -485,10 +491,7 @@ class AppDetailsViewModel @Inject constructor(
     /** Stages the verified APK into the public Downloads folder without installing it. */
     fun saveApk() {
         val loaded = uiState.value as? AppDetailsUiState.Loaded ?: return
-        val source = loaded.sources.firstOrNull { it.installedPackageMatch }
-            ?: loaded.sources.firstOrNull { it.signerMatch }
-            ?: loaded.sources.firstOrNull { it.app.candidateId != null }
-            ?: return
+        val source = loaded.installableSource ?: return
         val app = source.app
 
         viewModelScope.launch {

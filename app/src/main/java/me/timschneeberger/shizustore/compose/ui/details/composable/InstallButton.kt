@@ -62,9 +62,10 @@ internal fun installButtonState(
     context: Context,
     app: ResolvedApp,
     download: Download?,
-    canOpen: Boolean
+    canOpen: Boolean,
+    runsOnThisDevice: Boolean = true
 ): InstallButtonState {
-    val idle = idleButtonState(context, app, canOpen)
+    val idle = idleButtonState(context, app, canOpen, runsOnThisDevice)
 
     val isForResolvedVersion = download != null && download.versionCode == app.versionCode
     val signerBlocked = app.signerDiffersFromInstalled
@@ -113,7 +114,9 @@ internal fun installButtonState(
             idle
         }
 
-        DownloadStatus.COMPLETED -> if (isForResolvedVersion && !signerBlocked) {
+        DownloadStatus.COMPLETED -> if (
+            isForResolvedVersion && !signerBlocked && runsOnThisDevice
+        ) {
             InstallButtonState(
                 primary = ActionButton(
                     context.getString(R.string.action_install),
@@ -127,7 +130,7 @@ internal fun installButtonState(
             idle
         }
 
-        DownloadStatus.FAILED -> if (signerBlocked) {
+        DownloadStatus.FAILED -> if (signerBlocked || !runsOnThisDevice) {
             idle
         } else {
             InstallButtonState(
@@ -168,7 +171,8 @@ private fun inFlight(context: Context, canCancel: Boolean, caption: String, bar:
 private fun idleButtonState(
     context: Context,
     app: ResolvedApp,
-    canOpen: Boolean
+    canOpen: Boolean,
+    runsOnThisDevice: Boolean
 ): InstallButtonState = when {
     app.availability == Availability.LINK_ONLY -> InstallButtonState(
         primary = ActionButton(
@@ -189,6 +193,10 @@ private fun idleButtonState(
         caption = null,
         bar = ProgressBar.None
     )
+
+    !runsOnThisDevice && app.isInstalled -> openButtonState(context, canOpen)
+
+    !runsOnThisDevice -> incompatibleButtonState(context)
 
     app.hasManualUpdate -> InstallButtonState(
         primary = ActionButton(
@@ -262,6 +270,17 @@ internal fun linkButtonState(
 
     else -> null
 }
+
+private fun incompatibleButtonState(context: Context) = InstallButtonState(
+    primary = ActionButton(
+        context.getString(R.string.details_version_incompatible),
+        InstallAction.INSTALL,
+        enabled = false
+    ),
+    secondary = null,
+    caption = null,
+    bar = ProgressBar.None
+)
 
 private fun openButtonState(context: Context, canOpen: Boolean) = InstallButtonState(
     primary = ActionButton(

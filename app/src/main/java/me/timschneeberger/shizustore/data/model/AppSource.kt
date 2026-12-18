@@ -29,3 +29,7 @@ fun List<AppSource>.preferredForThisDevice(): AppSource? =
         ?: firstOrNull { it.runsOnThisDevice && !it.app.signerDiffersFromInstalled }
         ?: firstOrNull { it.runsOnThisDevice }
         ?: firstOrNull()
+
+/** Like [preferredForThisDevice], but never falls back to a source this device cannot run. */
+fun List<AppSource>.preferredInstallableForThisDevice(): AppSource? =
+    filter { it.runsOnThisDevice }.preferredForThisDevice()

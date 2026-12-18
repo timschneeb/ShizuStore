@@ -14,8 +14,10 @@ object DeviceProfile {
 
     val sdkInt: Int = Build.VERSION.SDK_INT
 
-    fun supports(nativeCode: List<String>): Boolean = nativeCode.isEmpty() ||
-        nativeCode.any { code -> abis.any { it.equals(code, ignoreCase = true) } }
+    fun supports(nativeCode: List<String>, deviceAbis: List<String> = abis): Boolean =
+        nativeCode.isEmpty() ||
+            deviceAbis.isEmpty() ||
+            nativeCode.any { code -> deviceAbis.any { it.equals(code, ignoreCase = true) } }
 
     fun isIncompatible(minSdk: Int, deviceSdk: Int = sdkInt): Boolean =
         minSdk > 0 && minSdk > deviceSdk
