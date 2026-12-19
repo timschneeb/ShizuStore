@@ -56,6 +56,7 @@ import me.timschneeberger.shizustore.data.model.ResolvedApp
 import me.timschneeberger.shizustore.data.model.matchInstalled
 import me.timschneeberger.shizustore.data.model.preferredForThisDevice
 import me.timschneeberger.shizustore.data.model.preferredInstallableForThisDevice
+import me.timschneeberger.shizustore.data.model.preferredSaveableForThisDevice
 import me.timschneeberger.shizustore.data.repository.AppRepository
 import me.timschneeberger.shizustore.data.repository.CatalogUiMapper
 import me.timschneeberger.shizustore.data.repository.DetailedAppRepository
@@ -92,8 +93,11 @@ sealed interface AppDetailsUiState {
         /** Resolved once: the getter ran on every read and the source list is fixed. */
         val resolved: ResolvedApp? = preferredSource?.app
 
-        /** Source install/save actions may target; null when nothing runs on this device. */
+        /** Source install actions may target; null when nothing runs on this device. */
         val installableSource: AppSource? = sources.preferredInstallableForThisDevice()
+
+        /** Source Save APK may target; saving is allowed even when the APK cannot run here. */
+        val saveableSource: AppSource? = sources.preferredSaveableForThisDevice()
 
         /** The package to act on for installed-app actions, falling back to the catalog key. */
         val actionablePackage: String get() = installedPackage ?: details.packageName
@@ -491,7 +495,7 @@ class AppDetailsViewModel @Inject constructor(
     /** Stages the verified APK into the public Downloads folder without installing it. */
     fun saveApk() {
         val loaded = uiState.value as? AppDetailsUiState.Loaded ?: return
-        val source = loaded.installableSource ?: return
+        val source = loaded.saveableSource ?: return
         val app = source.app
 
         viewModelScope.launch {

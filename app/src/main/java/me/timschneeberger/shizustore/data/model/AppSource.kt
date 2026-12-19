@@ -33,3 +33,7 @@ fun List<AppSource>.preferredForThisDevice(): AppSource? =
 /** Like [preferredForThisDevice], but never falls back to a source this device cannot run. */
 fun List<AppSource>.preferredInstallableForThisDevice(): AppSource? =
     filter { it.runsOnThisDevice }.preferredForThisDevice()
+
+/** Save APK can target an incompatible source because it downloads without installing. */
+fun List<AppSource>.preferredSaveableForThisDevice(): AppSource? =
+    preferredInstallableForThisDevice() ?: preferredForThisDevice()

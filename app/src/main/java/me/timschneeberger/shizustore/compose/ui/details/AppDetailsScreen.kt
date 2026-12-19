@@ -305,7 +305,7 @@ private fun DetailsTopBar(
                 ignoresEveryVersion = ignoredUpdate?.versionCode == null,
                 updateVersionName = resolved?.takeIf { it.hasUpdate }?.versionName,
                 canIgnoreUpdates = resolved?.isInstalled == true,
-                canSaveApk = loadedState?.installableSource?.app?.candidateId != null,
+                canSaveApk = loadedState?.saveableSource?.app?.candidateId != null,
                 onIgnoreAllUpdates = viewModel::ignoreAllUpdates,
                 onIgnoreThisVersion = viewModel::ignoreThisVersion,
                 onStopIgnoring = viewModel::stopIgnoringUpdates,

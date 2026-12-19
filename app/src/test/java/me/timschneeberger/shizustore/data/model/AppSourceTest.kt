@@ -43,6 +43,29 @@ class AppSourceTest {
     }
 
     @Test
+    fun saveableFallsBackToIncompatibleSource() {
+        val incompatible = AppSource(app = app(minSdk = 36).copy(candidateId = 1))
+        val sources = listOf(incompatible)
+
+        assertNull(sources.preferredInstallableForThisDevice())
+        assertEquals(incompatible, sources.preferredSaveableForThisDevice())
+        assertNull(emptyList<AppSource>().preferredSaveableForThisDevice())
+    }
+
+    @Test
+    fun saveablePrefersCompatibleSourceOverIncompatibleInstalledSource() {
+        val installedTooNew = AppSource(
+            app = app(minSdk = 36, installedVersionCode = 1),
+            installedPackageMatch = true
+        )
+        val compatible = AppSource(app = app(minSdk = 24))
+        val sources = listOf(installedTooNew, compatible)
+
+        assertEquals(compatible, sources.preferredInstallableForThisDevice())
+        assertEquals(compatible, sources.preferredSaveableForThisDevice())
+    }
+
+    @Test
     fun sourceRequiresBothAbiAndMinSdk() {
         val source = AppSource(app = app(minSdk = 36), nativeCode = listOf("x86_64"))
 

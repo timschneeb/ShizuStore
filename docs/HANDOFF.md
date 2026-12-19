@@ -156,11 +156,12 @@ knowing before touching a subsystem:
   item first composes grows the list mid-fling and stops the scroll just short
   of the sections.
 - Compatibility: the detail screen resolves compatibility per source from each
-  candidate's ABI and minSdk. When no source runs on the device, Install and
-  save/install actions are disabled (primary label "Incompatible") and the
-  notice names the minSdk or ABI mismatch, including single-source apps. An
-  installed app keeps Open and Uninstall; install/save selection and direct
-  source installs skip sources that cannot run here.
+  candidate's ABI and minSdk. When no source runs on the device, Install is
+  disabled (primary label "Incompatible") and the notice names the minSdk or
+  ABI mismatch, including single-source apps. Save APK stays available for an
+  incompatible candidate because it downloads without installing; an installed
+  app keeps Open and Uninstall. Install selection and direct source installs
+  skip sources that cannot run here.
 - Download notifications: active download and grouped download-summary
   notifications open `Screen.Downloads`; completed, failed, installing,
   installed and install-failed notifications still open the app's listing, and
