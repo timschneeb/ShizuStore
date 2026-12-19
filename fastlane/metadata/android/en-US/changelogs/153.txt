@@ -1,0 +1,6 @@
+- Added compatibility checks per app source for Android version and CPU architecture, with a clear notice when an app cannot run on your device
+- Save APK stays available for apps that cannot be installed on your device
+- Added refresh actions to the top bars for keyboards, remotes and Android TV
+- Download notifications now open the Downloads screen or the app's page depending on their state
+- Improved catalog sync reliability
+- Updated Arabic, Persian and Thai translations
