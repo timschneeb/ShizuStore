@@ -33,6 +33,7 @@
     <string name="action_open_in_browser">在浏览器中打开</string>
     <string name="action_open_play">在 Play 商店中查看</string>
     <string name="action_open_link">查看网站</string>
+    <string name="action_refresh">Refresh</string>
     <string name="action_retry">重试</string>
     <string name="action_save">保存</string>
     <string name="action_export_obtainium">导出为 Obtainium JSON</string>
@@ -100,6 +101,7 @@
     <string name="details_play_store_notice">此应用仅在 Google Play 提供。点击打开详情页面。</string>
     <string name="details_closed_source_notice">此应用为闭源软件。它的代码是不公开的，因此社区无法轻易验证其行为。</string>
     <string name="details_incompatible_notice">此应用需要 Android %1$s 或更高版本。当前设备运行的是 Android %2$s。</string>
+    <string name="details_abi_incompatible_notice">This app only supports %1$s. This device uses %2$s.</string>
     <string name="details_version_incompatible">不兼容</string>
     <string name="details_version_installed">已安装</string>
     <string name="details_version_repo_other_signer"><xliff:g id="repository">%1$s</xliff:g> · 不同的签名密钥</string>

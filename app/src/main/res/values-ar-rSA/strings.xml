@@ -16,7 +16,7 @@
     <string name="action_close">إغلاق</string>
     <string name="action_collapse">طيّ</string>
     <string name="action_expand">توسيع</string>
-    <string name="action_next">التالي</string>
+    <string name="action_next"></string>
     <string name="action_previous">السابق</string>
     <string name="action_export">تصدير APK</string>
     <string name="action_save_apk">حفظ APK</string>
@@ -33,6 +33,7 @@
     <string name="action_open_in_browser">فتح في المتصفح</string>
     <string name="action_open_play">عرض على Play</string>
     <string name="action_open_link">عرض موقع الويب</string>
+    <string name="action_refresh">Refresh</string>
     <string name="action_retry">أعد المحاولة</string>
     <string name="action_save">حفظ</string>
     <string name="action_export_obtainium">تصدير كـ Obtainium JSON</string>
@@ -105,6 +106,7 @@
     <string name="details_play_store_notice">هذا التطبيق متوفر فقط على Google Play. انقر لفتح القائمة.</string>
     <string name="details_closed_source_notice">هذا التطبيق هو مصدر مغلق. رمز غير علني، لذلك لا يستطيع المجتمع التحقق بسهولة مما يفعله.</string>
     <string name="details_incompatible_notice">هذا التطبيق يحتاج إلى أندرويد %1$s أو أحدث. هذا الجهاز يعمل بنظام أندرويد %2$s.</string>
+    <string name="details_abi_incompatible_notice">This app only supports %1$s. This device uses %2$s.</string>
     <string name="details_version_incompatible">غير متوافق</string>
     <string name="details_version_installed">مُثبت</string>
     <string name="details_version_repo_other_signer"><xliff:g id="repository">%1$s</xliff:g> · مفتاح توقيع مختلف</string>
@@ -217,24 +219,24 @@
     <string name="notification_install_refused_text">لا يزال التثبيت جارياً. حاول مرة أخرى بعد اكتماله.</string>
     <plurals name="notification_failed_summary">
         <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> تطبيق يحتاج إلى انتباه</item>
-        <item quantity="one">تطبيق واحد يحتاج إلى انتباه</item>
-        <item quantity="two">تطبيقان يحتاجان إلى انتباه</item>
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> app needs attention</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> apps need attention</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> تطبيقات تحتاج إلى انتباه</item>
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> تطبيقًا يحتاج إلى انتباه</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> تطبيق يحتاج إلى انتباه</item>
     </plurals>
     <plurals name="notification_installed_summary">
         <item quantity="zero">تم تثبيت <xliff:g id="count">%1$d</xliff:g> تطبيق</item>
-        <item quantity="one">تم تثبيت تطبيق واحد</item>
-        <item quantity="two">تم تثبيت تطبيقين</item>
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> app installed</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> apps installed</item>
         <item quantity="few">تم تثبيت <xliff:g id="count">%1$d</xliff:g> تطبيقات</item>
         <item quantity="many">تم تثبيت <xliff:g id="count">%1$d</xliff:g> تطبيقًا</item>
         <item quantity="other">تم تثبيت <xliff:g id="count">%1$d</xliff:g> تطبيق</item>
     </plurals>
     <plurals name="notification_download_summary">
         <item quantity="zero">جارٍ تنزيل <xliff:g id="count">%1$d</xliff:g> تطبيق</item>
-        <item quantity="one">جارٍ تنزيل تطبيق واحد</item>
-        <item quantity="two">جارٍ تنزيل تطبيقين</item>
+        <item quantity="one">Downloading <xliff:g id="count">%1$d</xliff:g> app</item>
+        <item quantity="two">Downloading <xliff:g id="count">%1$d</xliff:g> apps</item>
         <item quantity="few">جارٍ تنزيل <xliff:g id="count">%1$d</xliff:g> تطبيقات</item>
         <item quantity="many">جارٍ تنزيل <xliff:g id="count">%1$d</xliff:g> تطبيقًا</item>
         <item quantity="other">جارٍ تنزيل <xliff:g id="count">%1$d</xliff:g> تطبيق</item>

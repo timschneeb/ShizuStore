@@ -33,6 +33,7 @@
     <string name="action_open_in_browser">Открыть в браузере</string>
     <string name="action_open_play">Посмотреть в Play</string>
     <string name="action_open_link">Посмотреть сайт</string>
+    <string name="action_refresh">Refresh</string>
     <string name="action_retry">Повторить</string>
     <string name="action_save">Сохранить</string>
     <string name="action_export_obtainium">Экспорт в Obtainium JSON</string>
@@ -103,6 +104,7 @@
     <string name="details_play_store_notice">Это приложение доступно только в Google Play. Нажмите, чтобы открыть объявления.</string>
     <string name="details_closed_source_notice">Это приложение является закрытым исходным кодом. Этот код не является публичным, поэтому сообщество не может легко проверить, что оно может делать.</string>
     <string name="details_incompatible_notice">Это приложение требует Android %1$s или новее. Это устройство работает под Android %2$s.</string>
+    <string name="details_abi_incompatible_notice">This app only supports %1$s. This device uses %2$s.</string>
     <string name="details_version_incompatible">Несовместимо</string>
     <string name="details_version_installed">Установлено</string>
     <string name="details_version_repo_other_signer"><xliff:g id="repository">%1$s</xliff:g> · Разный ключ подписи</string>

@@ -33,6 +33,7 @@
     <string name="action_open_in_browser">Tarayıcıda aç</string>
     <string name="action_open_play">Play Store\'da görüntüle</string>
     <string name="action_open_link">Web sitesini görüntüle</string>
+    <string name="action_refresh">Refresh</string>
     <string name="action_retry">Yeniden dene</string>
     <string name="action_save">Kaydet</string>
     <string name="action_export_obtainium">Obtainium JSON olarak dışa aktar</string>
@@ -105,6 +106,7 @@
     <string name="details_closed_source_notice">Bu uygulamanın kaynak kodu herkese açık değildir. Bu nedenle topluluk, uygulamanın ne yaptığını kolayca doğrulayamaz.</string>
     <string name="details_incompatible_notice">Bu uygulamayı kullanabilmek için Android %1$s veya daha yeni bir sürüm gereklidir. Cihazınızda Android %2$s yüklüdür.
 </string>
+    <string name="details_abi_incompatible_notice">This app only supports %1$s. This device uses %2$s.</string>
     <string name="details_version_incompatible">Uyumsuz</string>
     <string name="details_version_installed">Yüklü</string>
     <string name="details_version_repo_other_signer"><xliff:g id="repository">%1$s</xliff:g> · Farklı imzalama anahtarı</string>

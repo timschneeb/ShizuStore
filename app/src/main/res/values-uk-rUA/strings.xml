@@ -33,6 +33,7 @@
     <string name="action_open_in_browser">Відкрити у браузері</string>
     <string name="action_open_play">Переглянути у Play</string>
     <string name="action_open_link">Переглянути вебсайт</string>
+    <string name="action_refresh">Refresh</string>
     <string name="action_retry">Повторити</string>
     <string name="action_save">Зберегти</string>
     <string name="action_export_obtainium">Експортувати як Obtainium JSON</string>
@@ -104,6 +105,7 @@
 Натисніть, щоб відкрити список.</string>
     <string name="details_closed_source_notice">Цей додаток має закритий вихідний код. Його код не є публічним, тому спільнота не може легко перевірити його функції.</string>
     <string name="details_incompatible_notice">Для цього додатка потрібна версія Android %1$s або новіша. Цей пристрій працює під керуванням Android %2$s.</string>
+    <string name="details_abi_incompatible_notice">This app only supports %1$s. This device uses %2$s.</string>
     <string name="details_version_incompatible">Несумісний</string>
     <string name="details_version_installed">Встановлено</string>
     <string name="details_version_repo_other_signer"><xliff:g id="repository">%1$s</xliff:g>Інший ключ підпису</string>
