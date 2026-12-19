@@ -9,6 +9,7 @@ import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.ListSerializer
@@ -73,8 +74,18 @@ class OkHttpShizuApi @Inject constructor(
             json.decodeFromString(ChangesDto.serializer(), body)
         }
 
-    override suspend fun meta(): ApiResult<MetaDto> = decode(execute("/v1/meta")) { body ->
-        json.decodeFromString(MetaDto.serializer(), body)
+    override suspend fun meta(): ApiResult<MetaDto> {
+        var retries = 0
+        while (true) {
+            val result = decode(execute("/v1/meta")) { body ->
+                json.decodeFromString(MetaDto.serializer(), body)
+            }
+            if (result is ApiResult.Success || retries >= META_RETRY_LIMIT) {
+                return result
+            }
+            retries++
+            delay(100)
+        }
     }
 
     override suspend fun health(): ApiResult<HealthDto> = decode(execute("/healthz")) { body ->
@@ -251,6 +262,7 @@ class OkHttpShizuApi @Inject constructor(
         const val HTTP_NOT_FOUND = 404
         const val HTTP_TOO_MANY_REQUESTS = 429
         const val ERROR_BODY_LIMIT = 512
+        const val META_RETRY_LIMIT = 3
 
         val categoryListSerializer = ListSerializer(CategoryNodeDto.serializer())
     }
