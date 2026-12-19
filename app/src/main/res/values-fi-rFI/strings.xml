@@ -33,6 +33,7 @@
     <string name="action_open_in_browser">Avaa selaimessa</string>
     <string name="action_open_play">Näytä Playssa</string>
     <string name="action_open_link">Näytä verkkosivu</string>
+    <string name="action_refresh">Refresh</string>
     <string name="action_retry">Yritä uudelleen</string>
     <string name="action_save">Tallenna</string>
     <string name="action_export_obtainium">Vie Obtainium JSON -muodossa</string>
@@ -101,6 +102,7 @@
     <string name="details_play_store_notice">Tämä sovellus on käytettävissä ainoastaanGoogle Playssa. Avaa lista napauttamalla.</string>
     <string name="details_closed_source_notice">Tämä sovellus on suljettu lähdekoodi. Sen koodi ei ole julkinen, joten yhteisö ei voi tarkistaa helposti, mitä se tekee.</string>
     <string name="details_incompatible_notice">Tämä sovellus tarvitsee Android %1$s tai uudemman. Tämä laite käyttää Android %2$s.</string>
+    <string name="details_abi_incompatible_notice">This app only supports %1$s. This device uses %2$s.</string>
     <string name="details_version_incompatible">Yhteensopimaton</string>
     <string name="details_version_installed">Asennettu</string>
     <string name="details_version_repo_other_signer"><xliff:g id="repository">%1$s</xliff:g> · Eri allekirjoitusavain</string>
