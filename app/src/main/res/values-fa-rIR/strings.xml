@@ -33,6 +33,7 @@
     <string name="action_open_in_browser">باز کردن در مرورگر</string>
     <string name="action_open_play">مشاهده در Play Store</string>
     <string name="action_open_link">مشاهده وب‌سایت</string>
+    <string name="action_refresh">Refresh</string>
     <string name="action_retry">تلاش دوباره</string>
     <string name="action_save">ذخیره</string>
     <string name="action_export_obtainium">خروجی گرفتن به‌صورت JSON Obtainium</string>
@@ -102,6 +103,7 @@
     <string name="details_play_store_notice">این برنامه فقط در Google Play در دسترس است. برای باز کردن صفحهٔ آن ضربه بزنید.</string>
     <string name="details_closed_source_notice">این برنامه متن‌باز نیست. کد آن عمومی نیست، بنابراین جامعه نمی‌تواند به‌راحتی بررسی کند که چه کاری انجام می‌دهد.</string>
     <string name="details_incompatible_notice">این برنامه به Android %1$s یا جدیدتر نیاز دارد. این دستگاه Android %2$s را اجرا می‌کند.</string>
+    <string name="details_abi_incompatible_notice">This app only supports %1$s. This device uses %2$s.</string>
     <string name="details_version_incompatible">ناسازگار</string>
     <string name="details_version_installed">نصب شده</string>
     <string name="details_version_repo_other_signer"><xliff:g id="repository">%1$s</xliff:g> · کلید امضای متفاوت</string>
