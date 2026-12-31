@@ -33,7 +33,7 @@
     <string name="action_open_in_browser">Apri nel browser</string>
     <string name="action_open_play">Visualizza su Play</string>
     <string name="action_open_link">Visualizza sito web</string>
-    <string name="action_refresh">Refresh</string>
+    <string name="action_refresh">Aggiorna</string>
     <string name="action_retry">Riprova</string>
     <string name="action_save">Salva</string>
     <string name="action_export_obtainium">Esporta come JSON di Obtainium</string>
@@ -102,7 +102,7 @@
     <string name="details_play_store_notice">Questa app è disponibile solo su Google Play. Tocca per aprire l\'elenco.</string>
     <string name="details_closed_source_notice">Questa app è closed-source. Il suo codice non è pubblico, quindi la community non può verificare facilmente cosa fa.</string>
     <string name="details_incompatible_notice">Questa app ha bisogno di Android %1$s o versioni successive. Questo dispositivo esegue Android %2$s.</string>
-    <string name="details_abi_incompatible_notice">This app only supports %1$s. This device uses %2$s.</string>
+    <string name="details_abi_incompatible_notice">Questa app supporta solo %1$s. Questo dispositivo utilizza %2$s.</string>
     <string name="details_version_incompatible">Non compatibile</string>
     <string name="details_version_installed">Installata</string>
     <string name="details_version_repo_other_signer"><xliff:g id="repository">%1$s</xliff:g> · Chiave di firma diversa</string>
